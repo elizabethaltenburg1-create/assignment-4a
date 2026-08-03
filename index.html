@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Webinar Lead Dashboard</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="app-header__title">
+      <h1>Webinar Lead Dashboard</h1>
+      <p class="app-header__subtitle">Review, sort, and prioritize registrants for follow-up.</p>
+    </div>
+    <div class="app-header__source" id="sourceStatus">
+      <label class="file-load" for="fileInput">
+        <span id="sourceLabel">Loading consolidated_leads.xlsx&hellip;</span>
+        <input type="file" id="fileInput" accept=".xlsx,.xls" hidden />
+        <button type="button" id="fileLoadBtn" class="btn btn--secondary">Load spreadsheet&hellip;</button>
+      </label>
+    </div>
+  </header>
+
+  <section class="summary-cards" id="summaryCards" aria-label="Lead summary">
+    <div class="stat-tile" data-tile="total">
+      <span class="stat-tile__label">Total Leads</span>
+      <span class="stat-tile__value" id="statTotal">&ndash;</span>
+    </div>
+    <div class="stat-tile stat-tile--high" data-tile="high">
+      <span class="stat-tile__label">High Priority</span>
+      <span class="stat-tile__value" id="statHigh">&ndash;</span>
+    </div>
+    <div class="stat-tile stat-tile--medium" data-tile="medium">
+      <span class="stat-tile__label">Medium Priority</span>
+      <span class="stat-tile__value" id="statMedium">&ndash;</span>
+    </div>
+    <div class="stat-tile stat-tile--low" data-tile="low">
+      <span class="stat-tile__label">Low Priority</span>
+      <span class="stat-tile__value" id="statLow">&ndash;</span>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Filters and search">
+    <div class="controls__group controls__group--search">
+      <label for="searchInput" class="controls__label">Search</label>
+      <input type="search" id="searchInput" placeholder="Search by name or company&hellip;" autocomplete="off" />
+    </div>
+
+    <div class="controls__group">
+      <span class="controls__label">Priority</span>
+      <div class="chip-group" id="priorityFilter" role="group" aria-label="Filter by priority">
+        <label class="chip chip--high"><input type="checkbox" value="High" checked /> High</label>
+        <label class="chip chip--medium"><input type="checkbox" value="Medium" checked /> Medium</label>
+        <label class="chip chip--low"><input type="checkbox" value="Low" checked /> Low</label>
+      </div>
+    </div>
+
+    <div class="controls__group">
+      <span class="controls__label">Attended</span>
+      <div class="segmented" id="attendanceFilter" role="radiogroup" aria-label="Filter by attendance">
+        <label class="segmented__option"><input type="radio" name="attendance" value="All" checked /> All</label>
+        <label class="segmented__option"><input type="radio" name="attendance" value="Yes" /> Yes</label>
+        <label class="segmented__option"><input type="radio" name="attendance" value="No" /> No</label>
+      </div>
+    </div>
+
+    <button type="button" id="resetFilters" class="btn btn--text">Reset filters</button>
+  </section>
+
+  <section class="table-section" aria-label="Leads table">
+    <div class="table-meta">
+      <span id="resultCount">&ndash;</span>
+    </div>
+    <div class="table-scroll">
+      <table id="leadsTable">
+        <thead>
+          <tr>
+            <th data-key="Registrant Name" data-type="string" tabindex="0">Registrant Name</th>
+            <th data-key="Company" data-type="string" tabindex="0">Company</th>
+            <th data-key="Job Title" data-type="string" tabindex="0">Job Title</th>
+            <th data-key="Attended" data-type="attended" tabindex="0">Attended</th>
+            <th data-key="Minutes Attended" data-type="number" tabindex="0" class="col-numeric">Minutes Attended</th>
+            <th data-key="Polling Interest" data-type="string" tabindex="0">Polling Interest</th>
+            <th data-key="Sales Notes" data-type="string" tabindex="0" class="col-notes">Sales Notes</th>
+            <th data-key="Priority" data-type="priority" tabindex="0">Priority</th>
+          </tr>
+        </thead>
+        <tbody id="leadsBody">
+          <tr class="empty-row"><td colspan="8">Loading lead data&hellip;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <p>Data source: <code>consolidated_leads.xlsx</code>. Click a column header to sort.</p>
+  </footer>
+</div>
+
+<script src="vendor-xlsx.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
