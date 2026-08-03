@@ -1,0 +1,663 @@
+<title>Webinar Lead Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f5f6f2;
+    --surface: #ffffff;
+    --surface-alt: #eef0ea;
+    --border: #dce0d6;
+    --border-strong: #c4cabd;
+    --text: #1a2019;
+    --text-muted: #626d5f;
+    --text-faint: #8b9487;
+    --accent: #3e5c76;
+    --accent-hover: #324a60;
+    --accent-soft: #e6ecf1;
+    --accent-contrast: #ffffff;
+    --focus-ring: #3e5c76;
+
+    --high: #1f8a4c;
+    --high-bg: #e2f4e9;
+    --high-border: #b8e0c7;
+    --medium: #a26a00;
+    --medium-bg: #fbf0d2;
+    --medium-border: #eeda9c;
+    --low: #c1352f;
+    --low-bg: #fbe6e4;
+    --low-border: #f0bfba;
+
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(20, 30, 20, 0.06), 0 1px 1px rgba(20, 30, 20, 0.04);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181a;
+      --surface: #1b2023;
+      --surface-alt: #22282b;
+      --border: #333b3a;
+      --border-strong: #454f4d;
+      --text: #e8eae3;
+      --text-muted: #9aa397;
+      --text-faint: #717b6f;
+      --accent: #8bb0d1;
+      --accent-hover: #a2c1dd;
+      --accent-soft: #223442;
+      --accent-contrast: #10171d;
+      --focus-ring: #8bb0d1;
+
+      --high: #49c17c;
+      --high-bg: #17301f;
+      --high-border: #2c5138;
+      --medium: #e3b23e;
+      --medium-bg: #33290f;
+      --medium-border: #5a4a1c;
+      --low: #e67169;
+      --low-bg: #34181a;
+      --low-border: #5c2b2c;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14181a;
+    --surface: #1b2023;
+    --surface-alt: #22282b;
+    --border: #333b3a;
+    --border-strong: #454f4d;
+    --text: #e8eae3;
+    --text-muted: #9aa397;
+    --text-faint: #717b6f;
+    --accent: #8bb0d1;
+    --accent-hover: #a2c1dd;
+    --accent-soft: #223442;
+    --accent-contrast: #10171d;
+    --focus-ring: #8bb0d1;
+    --high: #49c17c;
+    --high-bg: #17301f;
+    --high-border: #2c5138;
+    --medium: #e3b23e;
+    --medium-bg: #33290f;
+    --medium-border: #5a4a1c;
+    --low: #e67169;
+    --low-bg: #34181a;
+    --low-border: #5c2b2c;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #f5f6f2;
+    --surface: #ffffff;
+    --surface-alt: #eef0ea;
+    --border: #dce0d6;
+    --border-strong: #c4cabd;
+    --text: #1a2019;
+    --text-muted: #626d5f;
+    --text-faint: #8b9487;
+    --accent: #3e5c76;
+    --accent-hover: #324a60;
+    --accent-soft: #e6ecf1;
+    --accent-contrast: #ffffff;
+    --focus-ring: #3e5c76;
+    --high: #1f8a4c;
+    --high-bg: #e2f4e9;
+    --high-border: #b8e0c7;
+    --medium: #a26a00;
+    --medium-bg: #fbf0d2;
+    --medium-border: #eeda9c;
+    --low: #c1352f;
+    --low-bg: #fbe6e4;
+    --low-border: #f0bfba;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { overflow-x: hidden; }
+
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+  }
+
+  header.page-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  header.page-head h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  header.page-head .subtitle {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin-top: 4px;
+  }
+  header.page-head .source-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 11px;
+    white-space: nowrap;
+  }
+
+  /* Summary cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--card-stripe, var(--border-strong));
+  }
+  .card.total { --card-stripe: var(--accent); }
+  .card.high { --card-stripe: var(--high); }
+  .card.medium { --card-stripe: var(--medium); }
+  .card.low { --card-stripe: var(--low); }
+  .card .label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding-left: 8px;
+  }
+  .card .value {
+    font-family: "SF Mono", "Roboto Mono", Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.9rem;
+    font-weight: 700;
+    padding-left: 8px;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .card.high .value { color: var(--high); }
+  .card.medium .value { color: var(--medium); }
+  .card.low .value { color: var(--low); }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+  }
+  .search-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    flex: 1 1 220px;
+    min-width: 180px;
+  }
+  .search-field svg { flex: none; color: var(--text-faint); }
+  .search-field input {
+    border: none;
+    background: transparent;
+    outline: none;
+    color: var(--text);
+    font-size: 0.88rem;
+    width: 100%;
+  }
+  .search-field input::placeholder { color: var(--text-faint); }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .filter-group .fg-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-right: 2px;
+  }
+  .chip {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    white-space: nowrap;
+  }
+  .chip:hover { border-color: var(--border-strong); }
+  .chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+  .chip[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+  .chip.pr-high[aria-pressed="true"] { background: var(--high); border-color: var(--high); color: #ffffff; }
+  .chip.pr-medium[aria-pressed="true"] { background: var(--medium); border-color: var(--medium); color: #ffffff; }
+  .chip.pr-low[aria-pressed="true"] { background: var(--low); border-color: var(--low); color: #ffffff; }
+
+  .toolbar-divider {
+    width: 1px;
+    align-self: stretch;
+    background: var(--border);
+    margin: 0 2px;
+  }
+
+  .reset-btn {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .reset-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .reset-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+
+  .result-line {
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    margin: 0 2px 8px;
+  }
+  .result-line strong { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+  /* Table */
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 980px;
+    font-size: 0.86rem;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--surface-alt);
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  thead th:hover { color: var(--text); }
+  thead th:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+  thead th .th-inner { display: flex; align-items: center; gap: 5px; }
+  thead th .sort-arrow { font-size: 0.7rem; opacity: 0; color: var(--accent); }
+  thead th[aria-sort="ascending"] .sort-arrow,
+  thead th[aria-sort="descending"] .sort-arrow { opacity: 1; }
+  thead th[aria-sort="ascending"],
+  thead th[aria-sort="descending"] { color: var(--text); }
+
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface-alt); }
+  tbody tr.pr-high { box-shadow: inset 3px 0 0 var(--high); }
+  tbody tr.pr-medium { box-shadow: inset 3px 0 0 var(--medium); }
+  tbody tr.pr-low { box-shadow: inset 3px 0 0 var(--low); }
+
+  td {
+    padding: 10px 14px;
+    vertical-align: top;
+    color: var(--text);
+  }
+  td.name { font-weight: 600; white-space: nowrap; }
+  td.company, td.title { color: var(--text-muted); white-space: nowrap; }
+  td.notes {
+    color: var(--text-muted);
+    max-width: 260px;
+    white-space: normal;
+  }
+  td.notes .empty { color: var(--text-faint); font-style: italic; }
+  td.minutes {
+    font-family: "SF Mono", "Roboto Mono", Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+  td.interest { white-space: nowrap; color: var(--text-muted); }
+
+  .attend-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .attend-pill::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--text-faint);
+  }
+  .attend-pill.yes { color: var(--text); }
+  .attend-pill.yes::before { background: var(--accent); }
+  .attend-pill.no { color: var(--text-faint); }
+
+  .pr-pill {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .pr-pill.pr-high { color: var(--high); background: var(--high-bg); border-color: var(--high-border); }
+  .pr-pill.pr-medium { color: var(--medium); background: var(--medium-bg); border-color: var(--medium-border); }
+  .pr-pill.pr-low { color: var(--low); background: var(--low-bg); border-color: var(--low-border); }
+
+  .empty-state {
+    padding: 48px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 760px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .wrap { padding: 20px 14px 48px; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="page-head">
+    <div>
+      <h1>Webinar Lead Dashboard</h1>
+      <div class="subtitle">Registrant follow-up list &mdash; sourced from consolidated_leads.xlsx</div>
+    </div>
+    <span class="source-tag">25 registrants</span>
+  </header>
+
+  <section class="cards" id="summaryCards" aria-label="Lead summary">
+    <div class="card total">
+      <div class="label">Total Leads</div>
+      <div class="value" id="cardTotal">0</div>
+    </div>
+    <div class="card high">
+      <div class="label">High Priority</div>
+      <div class="value" id="cardHigh">0</div>
+    </div>
+    <div class="card medium">
+      <div class="label">Medium Priority</div>
+      <div class="value" id="cardMedium">0</div>
+    </div>
+    <div class="card low">
+      <div class="label">Low Priority</div>
+      <div class="value" id="cardLow">0</div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <label class="search-field">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search by name or company&hellip;" autocomplete="off" />
+    </label>
+
+    <div class="toolbar-divider"></div>
+
+    <div class="filter-group" id="priorityFilters" role="group" aria-label="Filter by priority">
+      <span class="fg-label">Priority</span>
+      <button class="chip pr-high" data-priority="High" aria-pressed="false">High</button>
+      <button class="chip pr-medium" data-priority="Medium" aria-pressed="false">Medium</button>
+      <button class="chip pr-low" data-priority="Low" aria-pressed="false">Low</button>
+    </div>
+
+    <div class="toolbar-divider"></div>
+
+    <div class="filter-group" id="attendanceFilters" role="group" aria-label="Filter by attendance">
+      <span class="fg-label">Attended</span>
+      <button class="chip" data-attended="Yes" aria-pressed="false">Yes</button>
+      <button class="chip" data-attended="No" aria-pressed="false">No</button>
+    </div>
+
+    <button class="reset-btn" id="resetBtn" type="button">Reset filters</button>
+  </div>
+
+  <p class="result-line">Showing <strong id="resultCount">0</strong> of <strong id="resultTotal">0</strong> leads</p>
+
+  <div class="table-scroll">
+    <table id="leadsTable">
+      <thead>
+        <tr id="headRow"></tr>
+      </thead>
+      <tbody id="leadsBody"></tbody>
+    </table>
+    <div class="empty-state" id="emptyState" hidden>No leads match the current filters.</div>
+  </div>
+</div>
+
+<script>
+  const LEADS = [{"name": "Elizabeth Swift", "company": "Optum", "title": "Systems Admin", "attended": "Yes", "minutes": 28, "interest": "Cybersecurity", "notes": "Existing customer.", "priority": "High"}, {"name": "Hank Smith", "company": "Disney", "title": "IT", "attended": "Yes", "minutes": 25, "interest": "Systems Management", "notes": null, "priority": "High"}, {"name": "Joe Smith", "company": "Midwest Bank", "title": "IT Director", "attended": "Yes", "minutes": 25, "interest": "Automation", "notes": null, "priority": "High"}, {"name": "Howard Grant", "company": "Home Depot", "title": "IT", "attended": "Yes", "minutes": 22, "interest": "Automation", "notes": null, "priority": "High"}, {"name": "John Smith", "company": "Disney", "title": "CIO", "attended": "Yes", "minutes": 22, "interest": "Automation", "notes": null, "priority": "High"}, {"name": "Judy Smith", "company": "ABC Company", "title": "Systems Admin", "attended": "Yes", "minutes": 20, "interest": "Automation", "notes": null, "priority": "High"}, {"name": "Jessie Adams", "company": "Optum", "title": "Systems Admin", "attended": "Yes", "minutes": 15, "interest": "Systems Management", "notes": null, "priority": "High"}, {"name": "Tom Adams", "company": "Midwest Bank", "title": "CIO", "attended": "Yes", "minutes": 15, "interest": "Cybersecurity", "notes": "Wants a Demo.", "priority": "High"}, {"name": "Sam Smith", "company": "US Bank", "title": "CIO", "attended": "Yes", "minutes": 13, "interest": "Document Management", "notes": "Interested in pricing.", "priority": "High"}, {"name": "John Anderson", "company": "Target Corp", "title": "CIO", "attended": "Yes", "minutes": 10, "interest": "Document Management", "notes": null, "priority": "Medium"}, {"name": "Justin Johnson", "company": "Home Depot", "title": "IT", "attended": "Yes", "minutes": 9, "interest": "Cybersecurity", "notes": null, "priority": "Medium"}, {"name": "Justin Smith", "company": "Costco", "title": "IT", "attended": "Yes", "minutes": 8, "interest": "Cybersecurity", "notes": "Interested in Cybersecurity software.", "priority": "High"}, {"name": "Tim Adams", "company": "Wells Fargo", "title": "IT Director", "attended": "Yes", "minutes": 6, "interest": "Cybersecurity", "notes": null, "priority": "Medium"}, {"name": "Greg Smith", "company": "Walmart", "title": "IT", "attended": "No", "minutes": 30, "interest": "Automation", "notes": null, "priority": "Low"}, {"name": "Taylor Swift", "company": "Fidelity", "title": "Systems Admin", "attended": "No", "minutes": 2, "interest": "Systems Management", "notes": null, "priority": "Low"}, {"name": "Frank Smith", "company": "Best Buy", "title": "Systems Admin", "attended": "No", "minutes": 0, "interest": "No response", "notes": null, "priority": "Low"}, {"name": "Fred Anderson", "company": "Costco", "title": "IT Director", "attended": "No", "minutes": 0, "interest": "No response", "notes": null, "priority": "Low"}, {"name": "Fred White", "company": "Target Corp", "title": "CIO", "attended": "No", "minutes": 0, "interest": "No response", "notes": null, "priority": "Low"}, {"name": "Greg Anderson", "company": "Texas Bank", "title": "Systems Admin", "attended": "No", "minutes": 0, "interest": "No response", "notes": null, "priority": "Low"}, {"name": "Joe Brown", "company": "ABC Company", "title": "IT", "attended": "No", "minutes": 0, "interest": "No response", "notes": null, "priority": "Low"}, {"name": "John Adams", "company": "CBS", "title": "IT Director", "attended": "No", "minutes": 0, "interest": "No response", "notes": null, "priority": "Low"}, {"name": "Judy Anderson", "company": "WestConsin Credit Union", "title": "IT Director", "attended": "No", "minutes": 0, "interest": "No response", "notes": null, "priority": "Low"}, {"name": "Julie Smith", "company": "United Health Group", "title": "Systems Architect", "attended": "No", "minutes": 0, "interest": "No response", "notes": null, "priority": "Low"}, {"name": "Justin Brown", "company": "Bass Pro Shop", "title": "Systems Architect", "attended": "No", "minutes": 0, "interest": "No response", "notes": null, "priority": "Low"}, {"name": "Justine Anderson", "company": "3M", "title": "IT Director", "attended": "No", "minutes": 0, "interest": "No response", "notes": null, "priority": "Low"}];
+
+  const COLUMNS = [
+    { key: "name",     label: "Registrant Name", sort: "string" },
+    { key: "company",  label: "Company",         sort: "string" },
+    { key: "title",    label: "Job Title",       sort: "string" },
+    { key: "attended", label: "Attended",        sort: "string" },
+    { key: "minutes",  label: "Minutes Attended",sort: "number" },
+    { key: "interest", label: "Polling Interest",sort: "string" },
+    { key: "notes",    label: "Sales Notes",     sort: "string" },
+    { key: "priority", label: "Priority",        sort: "priority" },
+  ];
+
+  const PRIORITY_RANK = { High: 0, Medium: 1, Low: 2 };
+
+  const state = {
+    search: "",
+    priorities: new Set(),
+    attendance: new Set(),
+    sortKey: "priority",
+    sortDir: "asc",
+  };
+
+  const headRow = document.getElementById("headRow");
+  const body = document.getElementById("leadsBody");
+  const emptyState = document.getElementById("emptyState");
+  const resultCount = document.getElementById("resultCount");
+  const resultTotal = document.getElementById("resultTotal");
+
+  function buildHead() {
+    COLUMNS.forEach(col => {
+      const th = document.createElement("th");
+      th.dataset.key = col.key;
+      th.tabIndex = 0;
+      th.setAttribute("role", "columnheader");
+      th.setAttribute("aria-sort", "none");
+      th.innerHTML = `<span class="th-inner">${col.label}<span class="sort-arrow">&#9650;</span></span>`;
+      th.addEventListener("click", () => applySort(col.key));
+      th.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); applySort(col.key); }
+      });
+      headRow.appendChild(th);
+    });
+  }
+
+  function applySort(key) {
+    if (state.sortKey === key) {
+      state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+    } else {
+      state.sortKey = key;
+      state.sortDir = "asc";
+    }
+    render();
+  }
+
+  function updateHeadIndicators() {
+    [...headRow.children].forEach(th => {
+      const arrow = th.querySelector(".sort-arrow");
+      if (th.dataset.key === state.sortKey) {
+        th.setAttribute("aria-sort", state.sortDir === "asc" ? "ascending" : "descending");
+        arrow.innerHTML = state.sortDir === "asc" ? "&#9650;" : "&#9660;";
+      } else {
+        th.setAttribute("aria-sort", "none");
+      }
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function getFiltered() {
+    const q = state.search.trim().toLowerCase();
+    return LEADS.filter(l => {
+      if (state.priorities.size && !state.priorities.has(l.priority)) return false;
+      if (state.attendance.size && !state.attendance.has(l.attended)) return false;
+      if (q && !l.name.toLowerCase().includes(q) && !l.company.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+
+  function getSorted(rows) {
+    const col = COLUMNS.find(c => c.key === state.sortKey);
+    const dir = state.sortDir === "asc" ? 1 : -1;
+    return [...rows].sort((a, b) => {
+      let av, bv;
+      if (col.sort === "number") { av = a[col.key]; bv = b[col.key]; }
+      else if (col.sort === "priority") { av = PRIORITY_RANK[a.priority]; bv = PRIORITY_RANK[b.priority]; }
+      else { av = String(a[col.key] || "").toLowerCase(); bv = String(b[col.key] || "").toLowerCase(); }
+      if (av < bv) return -1 * dir;
+      if (av > bv) return 1 * dir;
+      return a.name.localeCompare(b.name) * dir;
+    });
+  }
+
+  function renderRows(rows) {
+    body.innerHTML = rows.map(l => {
+      const prClass = "pr-" + l.priority.toLowerCase();
+      const attendClass = l.attended === "Yes" ? "yes" : "no";
+      const notes = l.notes
+        ? `<span title="${escapeHtml(l.notes)}">${escapeHtml(l.notes)}</span>`
+        : `<span class="empty">&mdash;</span>`;
+      return `<tr class="${prClass}">
+        <td class="name">${escapeHtml(l.name)}</td>
+        <td class="company">${escapeHtml(l.company)}</td>
+        <td class="title">${escapeHtml(l.title)}</td>
+        <td><span class="attend-pill ${attendClass}">${l.attended}</span></td>
+        <td class="minutes">${l.minutes}</td>
+        <td class="interest">${escapeHtml(l.interest)}</td>
+        <td class="notes">${notes}</td>
+        <td><span class="pr-pill ${prClass}">${l.priority}</span></td>
+      </tr>`;
+    }).join("");
+  }
+
+  function renderCards() {
+    document.getElementById("cardTotal").textContent = LEADS.length;
+    document.getElementById("cardHigh").textContent = LEADS.filter(l => l.priority === "High").length;
+    document.getElementById("cardMedium").textContent = LEADS.filter(l => l.priority === "Medium").length;
+    document.getElementById("cardLow").textContent = LEADS.filter(l => l.priority === "Low").length;
+  }
+
+  function render() {
+    const filtered = getFiltered();
+    const sorted = getSorted(filtered);
+    renderRows(sorted);
+    updateHeadIndicators();
+    resultCount.textContent = filtered.length;
+    resultTotal.textContent = LEADS.length;
+    emptyState.hidden = sorted.length !== 0;
+    document.getElementById("leadsTable").hidden = sorted.length === 0;
+  }
+
+  function wireToolbar() {
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      render();
+    });
+
+    document.querySelectorAll("#priorityFilters .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.priority;
+        const active = btn.getAttribute("aria-pressed") === "true";
+        btn.setAttribute("aria-pressed", String(!active));
+        if (active) state.priorities.delete(val); else state.priorities.add(val);
+        render();
+      });
+    });
+
+    document.querySelectorAll("#attendanceFilters .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.attended;
+        const active = btn.getAttribute("aria-pressed") === "true";
+        btn.setAttribute("aria-pressed", String(!active));
+        if (active) state.attendance.delete(val); else state.attendance.add(val);
+        render();
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.search = "";
+      state.priorities.clear();
+      state.attendance.clear();
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".chip[aria-pressed]").forEach(b => b.setAttribute("aria-pressed", "false"));
+      render();
+    });
+  }
+
+  buildHead();
+  wireToolbar();
+  renderCards();
+  render();
+</script>
